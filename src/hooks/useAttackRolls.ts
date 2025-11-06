@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { WeaponType, DamageFormula, AttackResult } from "../types";
+import type { WeaponType, DamageFormula, AttackResult, DiceRoll } from "../types";
 import { DEX_BONUS, SECONDARY_HIT_BONUS } from "../constants";
 
 interface UseAttackRollsProps {
@@ -88,38 +88,72 @@ export function useAttackRolls({
       const crit = hitRoll === 20;
       const hitTotal = hitRoll + getMainHitBonus();
       const f = getMainDamageFormula(crit, label, zephyrStrike && i === 0);
-      const rolls: number[] = [
-        ...Array.from({ length: f.base.count }, () => rollDie(f.base.sides)),
-        ...(f.hunters
-          ? Array.from({ length: f.hunters.count }, () =>
-              rollDie(f.hunters!.sides)
-            )
-          : []),
-        ...(f.gloomstalker
-          ? Array.from({ length: f.gloomstalker.count }, () =>
-              rollDie(f.gloomstalker!.sides)
-            )
-          : []),
-        ...(f.zephyr
-          ? Array.from({ length: f.zephyr.count }, () =>
-              rollDie(f.zephyr!.sides)
-            )
-          : []),
-      ];
+
+      // Generate dice breakdown with actual values
+      const diceBreakdown: DiceRoll[] = [];
+
+      // Base damage
+      const baseRolls = Array.from({ length: f.base.count }, () => rollDie(f.base.sides));
+      baseRolls.forEach(value => {
+        diceBreakdown.push({ label: "Base", diceType: `d${f.base.sides}`, value });
+      });
+
+      // Hunter's Mark
+      const huntersRolls = f.hunters
+        ? Array.from({ length: f.hunters.count }, () => rollDie(f.hunters!.sides))
+        : [];
+      huntersRolls.forEach(value => {
+        diceBreakdown.push({ label: "Htmk", diceType: `d${f.hunters!.sides}`, value });
+      });
+
+      // Gloomstalker
+      const gloomstalkerRolls = f.gloomstalker
+        ? Array.from({ length: f.gloomstalker.count }, () => rollDie(f.gloomstalker!.sides))
+        : [];
+      gloomstalkerRolls.forEach(value => {
+        diceBreakdown.push({ label: "Gloom", diceType: `d${f.gloomstalker!.sides}`, value });
+      });
+
+      // Zephyr Strike
+      const zephyrRolls = f.zephyr
+        ? Array.from({ length: f.zephyr.count }, () => rollDie(f.zephyr!.sides))
+        : [];
+      zephyrRolls.forEach(value => {
+        diceBreakdown.push({ label: "Zeph", diceType: `d${f.zephyr!.sides}`, value });
+      });
+
+      const rolls = [...baseRolls, ...huntersRolls, ...gloomstalkerRolls, ...zephyrRolls];
       const total = rolls.reduce((a, b) => a + b, 0) + f.bonus + DEX_BONUS;
       const success = hitTotal >= creatureAC;
-      results.push({ label, hitRoll, hitTotal, crit, success, total, rolls });
+
+      results.push({
+        label,
+        hitRoll,
+        hitTotal,
+        crit,
+        success,
+        total,
+        rolls,
+        diceBreakdown,
+        hasDreadfulStrike: false
+      });
     }
 
+    // Apply Dreadful Strike to first successful hit
     if (dreadfulStrike) {
       const hit = results.find((r) => r.success);
       if (hit) {
         const mult = hit.crit ? 2 : 1;
-        const extra = Array.from({ length: 2 * mult }, () => rollDie(6)).reduce(
-          (a, b) => a + b,
-          0
-        );
+        const dreadfulRolls = Array.from({ length: 2 * mult }, () => rollDie(6));
+        const extra = dreadfulRolls.reduce((a, b) => a + b, 0);
+
+        // Add Dreadful Strike dice to breakdown
+        dreadfulRolls.forEach(value => {
+          hit.diceBreakdown?.push({ label: "Dstk", diceType: "d6", value });
+        });
+
         hit.total += extra;
+        hit.hasDreadfulStrike = true;
       }
     }
     setAttackResultsMain(results);
@@ -130,11 +164,16 @@ export function useAttackRolls({
     const crit = roll === 20;
     const hitTotal = roll + SECONDARY_HIT_BONUS;
     const success = hitTotal >= creatureAC;
-    const dmg =
-      Array.from({ length: crit ? 2 : 1 }, () => rollDie(8)).reduce(
-        (a, b) => a + b,
-        0
-      ) + 10;
+
+    // Generate dice breakdown
+    const diceBreakdown: DiceRoll[] = [];
+    const damageRolls = Array.from({ length: crit ? 2 : 1 }, () => rollDie(8));
+    damageRolls.forEach(value => {
+      diceBreakdown.push({ label: "Base", diceType: "d8", value });
+    });
+
+    const dmg = damageRolls.reduce((a, b) => a + b, 0) + 10;
+
     setAttackResultsSecondary([
       {
         label: "Bite Attack",
@@ -143,6 +182,8 @@ export function useAttackRolls({
         crit,
         success,
         total: dmg,
+        diceBreakdown,
+        hasDreadfulStrike: false
       },
     ]);
   };

@@ -8,6 +8,12 @@ export interface DamageFormula {
   bonus: number;
 }
 
+export interface DiceRoll {
+  label: string; // "Base", "Htmk", "Dstk", etc.
+  diceType: string; // "d6", "d8", etc.
+  value: number;
+}
+
 export interface AttackResult {
   label: string;
   hitRoll: number;
@@ -16,6 +22,8 @@ export interface AttackResult {
   success: boolean;
   total: number;
   rolls?: number[];
+  diceBreakdown?: DiceRoll[]; // Detailed breakdown of each dice rolled
+  hasDreadfulStrike?: boolean; // Whether Dreadful Strike was applied to this attack
 }
 
 export interface TooltipData {

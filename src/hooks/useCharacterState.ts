@@ -1,5 +1,6 @@
 import { useState } from "react";
-import type { WeaponType, TooltipData } from "../types";
+import { toast } from "react-toastify";
+import type { WeaponType } from "../types";
 
 export function useCharacterState() {
   const [creatureAC, setCreatureAC] = useState<number>(15);
@@ -13,8 +14,6 @@ export function useCharacterState() {
   const [includeSecondaryInRoll, setIncludeSecondaryInRoll] =
     useState<boolean>(true);
 
-  const [tooltip, setTooltip] = useState<TooltipData | null>(null);
-  const [errorPopup, setErrorPopup] = useState<string | null>(null);
   const [logoKey, setLogoKey] = useState<number>(0);
 
   const handleWeaponChange = (newWeapon: WeaponType): void => {
@@ -22,8 +21,9 @@ export function useCharacterState() {
       zephyrStrike &&
       (newWeapon === "twohanded" || newWeapon === "singlehanded")
     ) {
-      setErrorPopup(
-        "Deselect Zephyr Strike before making this selection. Zephyr Strike is reserved for Longbow attacks."
+      toast.error(
+        "Deselect Zephyr Strike before making this selection. Zephyr Strike is reserved for Longbow attacks.",
+        { position: "top-center" }
       );
       return;
     }
@@ -51,10 +51,6 @@ export function useCharacterState() {
     setSecondaryActive,
     includeSecondaryInRoll,
     setIncludeSecondaryInRoll,
-    tooltip,
-    setTooltip,
-    errorPopup,
-    setErrorPopup,
     logoKey,
     triggerLogoAnimation,
   };

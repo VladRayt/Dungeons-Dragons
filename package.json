@@ -1,7 +1,23 @@
 {
   "name": "runfate-app",
-  "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "D&D 5e Digital Dice Roller - Transforming tabletop RPG gameplay with intelligent automation",
+  "author": "RunFate Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/runfate-app.git"
+  },
+  "keywords": [
+    "dnd",
+    "dungeons-and-dragons",
+    "dice-roller",
+    "rpg",
+    "tabletop",
+    "react",
+    "typescript"
+  ],
+  "private": false,
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,9 +26,13 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@radix-ui/react-switch": "^1.2.6",
     "@tailwindcss/vite": "^4.1.16",
+    "lucide-react": "^0.552.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
+    "react-toastify": "^11.0.5",
+    "react-tooltip": "^5.30.0",
     "tailwindcss": "^4.1.16"
   },
   "devDependencies": {
