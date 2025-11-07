@@ -48,7 +48,7 @@ export function TooltipToggle({
       <Tooltip
         id={tooltipId}
         place="right"
-        style={{ maxWidth: "400px", whiteSpace: "pre-wrap" }}
+        style={{ maxWidth: "400px", whiteSpace: "pre-wrap", zIndex: 1 }}
       />
     </>
   );

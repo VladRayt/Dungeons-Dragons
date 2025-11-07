@@ -34,9 +34,9 @@ export function MainCharacterSection({
   totalDamage,
 }: MainCharacterSectionProps) {
   return (
-    <div className="bg-neutral-900/90 rounded-xl overflow-hidden shadow-2xl h-[305px] border border-neutral-700/50 flex flex-col">
+    <div className="bg-neutral-900/90 rounded-xl overflow-hidden shadow-2xl h-[280px] border border-neutral-700/50 flex flex-col">
       {/* HEADER WITH PHOTO, NAME, TOTAL DAMAGE */}
-      <div className="flex items-start gap-4 p-4 pb-3">
+      <div className="flex items-start gap-4 p-4 pb-1">
         {/* Photo on the left */}
         <img
           src={mainPhoto}

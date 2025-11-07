@@ -195,6 +195,11 @@ export function useAttackRolls({
     else setAttackResultsSecondary([]);
   };
 
+  const clearResults = (): void => {
+    setAttackResultsMain([]);
+    setAttackResultsSecondary([]);
+  };
+
   const getAttackIcon = (label: string): string =>
     weapon === "longbow" ? "🏹" : label.includes("Bite") ? "🦷" : "⚔️";
 
@@ -210,6 +215,7 @@ export function useAttackRolls({
     attackResultsMain,
     attackResultsSecondary,
     rollAll,
+    clearResults,
     getAttackIcon,
     totalMain,
     totalSec,

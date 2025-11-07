@@ -24,7 +24,7 @@ export function AttackResultCard({
   hasDreadfulStrike,
 }: AttackResultCardProps) {
   return (
-    <div className="bg-neutral-900/90 p-3 rounded-xl border border-neutral-700/50 animate-fadeIn hover:scale-[1.02] transition-transform duration-200 h-[305px] flex flex-col">
+    <div className="bg-neutral-900/90 p-3 rounded-xl border border-neutral-700/50 animate-fadeIn hover:scale-[1.02] transition-transform duration-200 h-[280px] flex flex-col">
       {/* HEADER */}
       <div className="flex items-start justify-between mb-3">
         <h3 className="font-bold text-white text-sm flex items-center gap-1 flex-1">

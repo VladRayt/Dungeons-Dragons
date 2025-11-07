@@ -61,6 +61,7 @@ export default function App() {
     attackResultsMain,
     attackResultsSecondary,
     rollAll,
+    clearResults,
     getAttackIcon,
     totalMain,
     totalSec,
@@ -100,6 +101,7 @@ export default function App() {
     setZephyrStrike(false);
     handleWeaponChange("longbow");
     setSecondaryActive(true);
+    clearResults(); // Clear all attack results and reset total damage to 0
     triggerLogoAnimation();
   };
 
@@ -199,21 +201,21 @@ export default function App() {
       {/* HEADER */}
       <div className="flex items-center justify-end relative">
         {/* LOGO - positioned absolutely in top-left corner */}
-        <div className="absolute -left-10 -top-5 sm:-top-10 sm:-left-20 w-[150px] sm:w-[280px] pointer-events-auto z-10">
+        <div className="absolute -left-10 -top-5 sm:-top-10 sm:-left-30 md:-left-20 w-[150px] sm:w-[360px] md:w-[252px] lg:w-[360px] pointer-events-auto z-10">
           {isIOS ? (
             <img
               src={logoFallback}
               alt="logo"
-              width="250"
-              height="250"
+              width="360"
+              height="360"
               className="rounded-md object-contain"
             />
           ) : (
             <video
               key={logoKey}
               src={logoAnimation}
-              width="300"
-              height="250"
+              width="360"
+              height="360"
               autoPlay
               muted
               playsInline
@@ -267,11 +269,10 @@ export default function App() {
         </button>
       </div>
 
-      {/* MAIN CONTENT - TWO COLUMN LAYOUT */}
-      <div className="grid grid-cols-1 xl:grid-cols-[400px_1fr] gap-4 mx-auto">
-        {/* LEFT COLUMN - CHARACTER CARDS */}
-        <div className="space-y-3">
-          {/* MAIN CHARACTER */}
+      {/* MAIN CONTENT - RESPONSIVE LAYOUT */}
+      <div className="space-y-4 xl:grid xl:grid-cols-[400px_1fr] xl:gap-4 xl:space-y-0 mx-auto">
+        {/* RANGER CARD */}
+        <div className="xl:row-start-1 xl:col-start-1">
           <MainCharacterSection
             mainName={MAIN_CHARACTER_NAME}
             mainPhoto={rangerActive}
@@ -287,9 +288,24 @@ export default function App() {
             weapon={weapon}
             totalDamage={attackResultsMain.length > 0 ? totalMain : undefined}
           />
+        </div>
 
-          {/* SECONDARY CHARACTER */}
-          {hasSecondary && (
+        {/* RANGER ATTACK RESULTS */}
+        <div className="xl:row-start-1 xl:col-start-2">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 content-start">
+            {attackResultsMain.map((r, i) => (
+              <AttackResultCard
+                key={`main-${i}`}
+                {...r}
+                icon={getAttackIcon(r.label)}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* KODA CARD */}
+        {hasSecondary && (
+          <div className="xl:row-start-2 xl:col-start-1">
             <SecondaryCharacterCard
               name={SECONDARY_CHARACTER_NAME}
               photo={wolfActive}
@@ -300,29 +316,23 @@ export default function App() {
                 attackResultsSecondary.length > 0 ? totalSec : undefined
               }
             />
-          )}
-        </div>
+          </div>
+        )}
 
-        {/* CENTER COLUMN - ATTACK RESULTS */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 content-start">
-          {/* MAIN CHARACTER ATTACK RESULTS */}
-          {attackResultsMain.map((r, i) => (
-            <AttackResultCard
-              key={`main-${i}`}
-              {...r}
-              icon={getAttackIcon(r.label)}
-            />
-          ))}
-
-          {/* SECONDARY CHARACTER ATTACK RESULTS */}
-          {attackResultsSecondary.map((r, i) => (
-            <AttackResultCard
-              key={`secondary-${i}`}
-              {...r}
-              icon={getAttackIcon(r.label)}
-            />
-          ))}
-        </div>
+        {/* KODA ATTACK RESULTS */}
+        {hasSecondary && attackResultsSecondary.length > 0 && (
+          <div className="xl:row-start-2 xl:col-start-2">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 content-start">
+              {attackResultsSecondary.map((r, i) => (
+                <AttackResultCard
+                  key={`secondary-${i}`}
+                  {...r}
+                  icon={getAttackIcon(r.label)}
+                />
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* TOAST NOTIFICATIONS */}

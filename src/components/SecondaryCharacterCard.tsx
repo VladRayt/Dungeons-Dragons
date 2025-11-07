@@ -18,7 +18,7 @@ export function SecondaryCharacterCard({
   return (
     <div
       onClick={onClick}
-      className={`bg-neutral-900/90 rounded-xl overflow-hidden shadow-2xl h-[260px] border border-neutral-700/50 cursor-pointer hover:border-green-700/50 transition-all relative ${
+      className={`bg-neutral-900/90 rounded-xl overflow-hidden shadow-2xl h-[280px] border border-neutral-700/50 cursor-pointer hover:border-green-700/50 transition-all relative ${
         !isActive ? "opacity-60" : ""
       }`}
     >
