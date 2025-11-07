@@ -11,9 +11,6 @@ export function useCharacterState() {
   const [weapon, setWeapon] = useState<WeaponType>("longbow");
 
   const [secondaryActive, setSecondaryActive] = useState<boolean>(false);
-  const [includeSecondaryInRoll, setIncludeSecondaryInRoll] =
-    useState<boolean>(true);
-
   const [logoKey, setLogoKey] = useState<number>(0);
 
   const handleWeaponChange = (newWeapon: WeaponType): void => {
@@ -49,8 +46,6 @@ export function useCharacterState() {
     handleWeaponChange,
     secondaryActive,
     setSecondaryActive,
-    includeSecondaryInRoll,
-    setIncludeSecondaryInRoll,
     logoKey,
     triggerLogoAnimation,
   };

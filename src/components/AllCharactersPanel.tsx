@@ -25,7 +25,6 @@ export function AllCharactersPanel({
   return (
     <div className="fixed bottom-25 right-8 z-40 animate-in slide-in-from-top-2 duration-300">
       <div className="bg-neutral-900/95 backdrop-blur-sm rounded-lg shadow-2xl w-[380px] p-4 border-2 border-green-700/50">
-        {/* Header */}
         <div className="flex items-center gap-2 mb-3">
           <button
             onClick={onClose}
@@ -39,7 +38,6 @@ export function AllCharactersPanel({
           </h3>
         </div>
 
-        {/* Characters List */}
         <div className="space-y-2 max-h-[400px] overflow-y-auto">
           {characters.map((char) => (
             <div

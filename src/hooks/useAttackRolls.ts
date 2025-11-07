@@ -10,8 +10,6 @@ interface UseAttackRollsProps {
   dreadfulStrike: boolean;
   creatureAC: number;
   secondaryActive: boolean;
-  includeSecondaryInRoll: boolean;
-  hasSecondary: boolean;
 }
 
 export function useAttackRolls({
@@ -22,8 +20,6 @@ export function useAttackRolls({
   dreadfulStrike,
   creatureAC,
   secondaryActive,
-  includeSecondaryInRoll,
-  hasSecondary,
 }: UseAttackRollsProps) {
   const [attackResultsMain, setAttackResultsMain] = useState<AttackResult[]>(
     []
@@ -190,9 +186,11 @@ export function useAttackRolls({
 
   const rollAll = (): void => {
     rollMain();
-    if (hasSecondary && secondaryActive && includeSecondaryInRoll)
+    if (secondaryActive) {
       rollSecondary();
-    else setAttackResultsSecondary([]);
+    } else {
+      setAttackResultsSecondary([]);
+    }
   };
 
   const clearResults = (): void => {

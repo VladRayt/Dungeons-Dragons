@@ -22,7 +22,6 @@ export function SecondaryCharacterCard({
         !isActive ? "opacity-60" : ""
       }`}
     >
-      {/* Active/Inactive Badge - top right */}
       <div className="absolute top-3 right-3 z-10">
         <span
           className={`text-xs px-3 py-1 rounded-full font-semibold ${
@@ -35,16 +34,13 @@ export function SecondaryCharacterCard({
         </span>
       </div>
 
-      {/* HEADER WITH PHOTO, NAME, TOTAL DAMAGE */}
       <div className="flex items-start gap-4 p-4 h-full">
-        {/* Photo on the left */}
         <img
           src={isActive ? photo : photoInactive}
           alt={name}
           className="w-[100px] h-[100px] object-cover rounded-lg shadow-lg flex-shrink-0"
         />
 
-        {/* Name and Total Damage on the right */}
         <div className="flex flex-col gap-3 pt-1">
           <h2 className="font-bold text-white text-md pr-16">{name}</h2>
           {totalDamage !== undefined && (

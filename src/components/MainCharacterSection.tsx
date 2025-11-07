@@ -37,14 +37,12 @@ export function MainCharacterSection({
     <div className="bg-neutral-900/90 rounded-xl overflow-hidden shadow-2xl h-[280px] border border-neutral-700/50 flex flex-col">
       {/* HEADER WITH PHOTO, NAME, TOTAL DAMAGE */}
       <div className="flex items-start gap-4 p-4 pb-1">
-        {/* Photo on the left */}
         <img
           src={mainPhoto}
           alt={mainName}
           className="w-[100px] h-[100px] object-cover rounded-lg shadow-lg flex-shrink-0"
         />
 
-        {/* Name and Total Damage on the right */}
         <div className="flex flex-col gap-3 pt-1">
           <h2 className="font-bold text-white text-lg">{mainName}</h2>
           {totalDamage !== undefined && (
